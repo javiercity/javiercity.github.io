@@ -25,7 +25,15 @@ const icon = (d) =>
   `<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const arrow = icon("M5 19 19 5M6 5h13v13"),
   down = icon("M12 4v16m-7-7 7 7 7-7");
-const hire = `<a class="btn hire" rel="noreferrer" href="https://www.fiverr.com/javierchacha/convert-pdf-tables-to-excel-and-verify-your-data">${t("Hire me on Fiverr", "Contrátame en Fiverr")} ${arrow}</a>`;
+const business = {"phone":"593998705047","email":"jaxdra31@gmail.com"};
+const hire = `<a class="btn hire" href="#contact">${t("Get a quote", "Pedir cotización")}</a>`;
+const subject = demo ? names[demo] : t("Project inquiry", "Consulta de proyecto");
+const msg = encodeURIComponent(t("Hi Javier! I'd like a quote for ", "Hola, Javier. Me gustaría cotizar ") + (demo ? subject : "…"));
+const channels = [
+  business.phone && ["WhatsApp", "https://wa.me/" + business.phone + "?text=" + msg],
+  business.email && [t("Email", "Correo"), "mailto:" + business.email + "?subject=" + encodeURIComponent(subject) + "&body=" + msg],
+  ["Fiverr", "https://www.fiverr.com/javierchacha/convert-pdf-tables-to-excel-and-verify-your-data"]
+].filter(Boolean);
 const brand = `<a class="brand" href="${home}" translate="no"><img width="36" height="36" src="assets/mark.svg" alt="">Javier Chacha</a>`;
 const independent = t(
   "Independent demo with synthetic data",
@@ -55,7 +63,7 @@ $("header").innerHTML =
     .map(([id, name]) => `<a href="${home}#${id}">${name}</a>`)
     .join(
       "",
-    )}</nav><div class="actions"><a class="lang" href="?${other}" aria-label="${t("EN / ES · Español", "ES / EN · English")}"><b>${t("EN", "ES")}</b> / ${t("ES", "EN")}</a>${hire}<button id="menu" aria-label="${t("Menu", "Menú")}" aria-expanded="false" aria-controls="nav">${icon("M3 6h18M3 12h18M3 18h18")}</button></div></div>`;
+    )}${demo ? '<a href="#contact">'+t("Contact","Contacto")+'</a>' : ""}</nav><div class="actions"><a class="lang" href="?${other}" aria-label="${t("EN / ES · Español", "ES / EN · English")}"><b>${t("EN", "ES")}</b> / ${t("ES", "EN")}</a>${hire}<button id="menu" aria-label="${t("Menu", "Menú")}" aria-expanded="false" aria-controls="nav">${icon("M3 6h18M3 12h18M3 18h18")}</button></div></div>`;
 $("#menu").onclick = () => {
   const open = $("#nav").classList.toggle("open");
   $("#menu").setAttribute("aria-expanded", open);
@@ -77,7 +85,12 @@ $(".lang").onclick = (e) => {
   u.searchParams.set("lang", t("es", "en"));
   location.assign(u);
 };
-$("footer").innerHTML = `<div class="wrap head">${brand}${hire}</div>`;
+$("footer").innerHTML = `<section class="wrap split" id="contact" tabindex="-1">
+<h2>${t("Get a quote", "Pide tu cotización")}</h2><div>
+<p>${t("Tell me what you need, how many pages or rows are involved and when you need it. I’ll confirm the price and delivery date.", "Cuéntame qué necesitas, cuántas páginas o filas tiene tu archivo y para cuándo lo quieres. Te confirmaré el precio y la fecha de entrega.")}</p>
+<div class="actions" style="flex-wrap:wrap;gap:12px;margin:20px 0">${channels.map(([label,url],i)=>`<a class="btn ${i===0?'primary':''}" rel="noreferrer" href="${url}">${label}</a>`).join('')}</div>
+<p style="font-size:16px;overflow-wrap:anywhere"><a href="mailto:${business.email}">${business.email}</a></p><small>${t("If we met on Fiverr, please keep messages and payments there.", "Si nos conocimos en Fiverr, mantengamos allí los mensajes y pagos.")}</small></div></section>
+<div class="wrap head">${brand}<a href="#main">${t("Back to top","Volver arriba")}</a></div>`;
 const summaries = t(
   [
     "Compare 800 rows with the original PDF and trace a $2 discrepancy.",
@@ -141,7 +154,7 @@ function landing() {
     [
       [
         "Can you work with a scanned PDF?",
-        "The example uses selectable text. Send a redacted sample on Fiverr so I can check readability before confirming the scope.",
+        "The example uses selectable text. Send a redacted sample so I can check readability before confirming the scope.",
       ],
       [
         "What happens when a total is wrong?",
@@ -149,7 +162,7 @@ function landing() {
       ],
       [
         "How much will my project cost?",
-        "Check the current PDF conversion offer on Fiverr. For other work, message me there with the row count, deadline and output you need.",
+        "Pricing depends on volume and layout. Tell me the page or row count, deadline and output format for a quote.",
       ],
       [
         "Are these client files?",
@@ -159,7 +172,7 @@ function landing() {
     [
       [
         "¿Trabajas con PDF escaneados?",
-        "El ejemplo usa texto seleccionable. Envíame una muestra sin datos sensibles por Fiverr para comprobar la legibilidad antes de acordar el alcance.",
+        "El ejemplo usa texto seleccionable. Envíame una muestra sin datos sensibles para comprobar la legibilidad antes de acordar el alcance.",
       ],
       [
         "¿Qué pasa si un importe está mal?",
@@ -167,7 +180,7 @@ function landing() {
       ],
       [
         "¿Cuánto costará mi proyecto?",
-        "Consulta la oferta de conversión en Fiverr. Para otros servicios escríbeme allí con el número de filas, plazo y formato que necesitas.",
+        "El precio depende del volumen y la complejidad. Indícame el número de páginas o filas, el plazo y el formato de entrega.",
       ],
       [
         "¿Son archivos de clientes?",
@@ -183,19 +196,19 @@ function landing() {
 <section class="wrap split" id="services"><h2>${sections.services}</h2><div>${service.map(([a, b]) => `<article><h3>${a}</h3><p>${b}</p></article>`).join("")}</div></section>
 <section class="process"><div class="wrap"><h2>${t("How we’ll work", "Cómo trabajaremos")}</h2><ol>${t(
     [
-      "Share a redacted sample and your desired output on Fiverr.",
-      "We agree on scope, price and deadline before the order.",
+      "Share a redacted sample and your desired output.",
+      "We agree on scope, price and deadline before work begins.",
       "I check the results against your source and deliver the files with review notes.",
     ],
     [
-      "Comparte una muestra sin datos sensibles y el resultado deseado en Fiverr.",
-      "Acordamos alcance, precio y fecha antes del pedido.",
+      "Comparte una muestra sin datos sensibles y el resultado deseado.",
+      "Acordamos alcance, precio y fecha antes de empezar.",
       "Verifico el resultado con el original y entrego los archivos con notas de revisión.",
     ],
   )
     .map((x) => `<li>${x}</li>`)
     .join("")}</ol></div></section>
-<section class="wrap split" id="about"><h2>${t("About Javier", "Sobre Javier")}</h2><div><p>${t("I’m Javier Chacha, a networks and telecommunications technologist based in Ecuador. I focus on Excel, data processing and inventory workflows. My goal is to make every figure easy to trace back to its source.", "Soy Javier Chacha, tecnólogo en Redes y Telecomunicaciones de Ecuador. Me especializo en Excel, procesamiento de datos e inventarios. Mi objetivo es que puedas rastrear cada cifra hasta su origen.")}</p>${hire}</div></section>
+<section class="wrap split" id="about"><h2>${t("About Javier", "Sobre Javier")}</h2><div><p>${t("I’m Javier Chacha, a networks and telecommunications technologist based in Ecuador. I focus on Excel, data processing and inventory workflows. My goal is to make every figure easy to trace back to its source.", "Soy Javier Chacha, tecnólogo en Redes y Telecomunicaciones de Ecuador. Me especializo en Excel, procesamiento de datos e inventarios. Mi objetivo es que puedas rastrear cada cifra hasta su origen.")}</p></div></section>
 <section class="wrap split" id="faq"><h2>${t("Common questions", "Preguntas frecuentes")}</h2><div>${faq.map(([q, a], i) => `<details id="q${i}"><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>`;
   document.querySelectorAll("details").forEach((d) => {
     d.open = params.has(d.id);
